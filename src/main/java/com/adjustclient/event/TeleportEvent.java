@@ -20,7 +20,10 @@ public final class TeleportEvent extends CancellableEvent {
         this.relativeFlags = relativeFlags;
         this.pre = pre;
         this.acknowledgements = new java.util.ArrayList<>();
-        this.acknowledgements.add(new net.minecraft.network.play.client.C03PacketPlayer.C06PacketPlayerPosLook(
-                x, y, z, yaw % 360.0F, pitch % 360.0F, false));
+        net.minecraft.network.play.client.C03PacketPlayer.C06PacketPlayerPosLook ack =
+                new net.minecraft.network.play.client.C03PacketPlayer.C06PacketPlayerPosLook(
+                        x, y, z, yaw % 360.0F, pitch % 360.0F, false);
+        ack.forkField39 = true;
+        this.acknowledgements.add(ack);
     }
 }

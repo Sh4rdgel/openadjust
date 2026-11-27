@@ -89,7 +89,11 @@ public final class EventBus {
         if (list == null) {
             list = resolveHandlers(eventClass);
         }
+        CancellableEvent cancellable = event instanceof CancellableEvent c ? c : null;
         for (Handler h : list) {
+            if (cancellable != null && cancellable.isCancelled()) {
+                break;
+            }
             try {
                 h.handle.invoke(event);
             } catch (Throwable t) {

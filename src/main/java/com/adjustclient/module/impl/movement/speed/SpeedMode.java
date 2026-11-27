@@ -22,8 +22,8 @@ public abstract class SpeedMode<S extends SpeedState> implements MinecraftInstan
     public abstract void update(S state);
 
     public void strafe(Entity entity, double speed) {
-        double direction = (entity instanceof SimulationPlayer ? entity.rotationYaw : MovementUtil.getDirection())
-                * 0.0174532925199433;
+        float direction = (float) ((entity instanceof SimulationPlayer ? entity.rotationYaw : MovementUtil.getDirection())
+                * 0.0174532925199433D);
         entity.motionX = -Math.sin(direction) * speed;
         entity.motionZ = Math.cos(direction) * speed;
     }

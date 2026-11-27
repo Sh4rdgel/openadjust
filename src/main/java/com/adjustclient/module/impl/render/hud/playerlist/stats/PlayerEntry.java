@@ -30,6 +30,7 @@ import java.awt.Color;
 import java.text.Normalizer;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import com.adjustclient.ui.hud.notification.Notifications;
 import java.util.UUID;
@@ -513,7 +514,7 @@ public final class PlayerEntry implements Comparable<PlayerEntry> {
                 continue;
             }
             try {
-                PitEnchant pitEnchant = PitEnchant.valueOf(enchant.getString("Key").toUpperCase());
+                PitEnchant pitEnchant = PitEnchant.valueOf(enchant.getString("Key").toUpperCase(Locale.ROOT));
                 int level = enchant.getInteger("Level");
                 ChatColor color;
                 if (sword) {

@@ -66,7 +66,7 @@ public final class FullAutoBlockMode extends AutoBlockMode {
                 && server.antiCheatModel.serverType == ServerType.HYPIXEL
                 && BreakerModule.INSTANCE.isEnabled()
                 && BreakerModule.INSTANCE.handler.target != null;
-        if (!WorldUtil.canInteract() || breakingOnHypixel) {
+        if ((!BreakerModule.INSTANCE.isBreakingOnRewound() && !WorldUtil.canInteract()) || breakingOnHypixel) {
             use.clicks = null;
             use.down = false;
             use.holdTicks = 0;

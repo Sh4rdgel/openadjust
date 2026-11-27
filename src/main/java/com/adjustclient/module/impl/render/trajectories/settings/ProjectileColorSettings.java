@@ -14,6 +14,7 @@ public final class ProjectileColorSettings {
         ExpandSetting group = new ExpandSetting(parent, "Projectile Colors");
         enabled = new BooleanSetting(group, "Enabled", true);
         enabled.setDescription("Override trajectory colors by projectile type.");
+        group.enabledPredicate = enabled;
         BooleanSupplier hidden = () -> !enabled.isEnabled();
         colors = new EnumMap<>(ProjectileType.class);
         int[] rgb = {0x96ff8014, 0x96ebebeb, 0xa07828be, 0x96cde6ff, 0x96e6d8aa, 0x96cd5ac8};

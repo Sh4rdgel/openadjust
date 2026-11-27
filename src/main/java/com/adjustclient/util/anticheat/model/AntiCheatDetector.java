@@ -2,6 +2,7 @@ package com.adjustclient.util.anticheat.model;
 
 import com.adjustclient.event.ProtocolWarningType;
 import com.adjustclient.server.ServerType;
+import java.util.Locale;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.util.ChatColor;
 
@@ -13,7 +14,7 @@ public final class AntiCheatDetector {
     private static final AntiCheatModelFactory<AntiGamingChairModel> minemen = (address, port, data) -> detectMinemen(address, port, data);
     private static final AntiCheatModelFactory<AntiCheatModel> mineplex = (address, port, data) -> detectMineplex(address, port, data);
     private static final AntiCheatModelFactory<VanillaModel> antiCheatTest = (address, port, data) -> {
-        if (!matchesDomain(address.toLowerCase(), "anticheat-test.com")) return null;
+        if (!matchesDomain(address.toLowerCase(Locale.ROOT), "anticheat-test.com")) return null;
         VanillaModel model = new VanillaModel(ServerType.ANTICHEAT_TEST);
         model.field16.add(ProtocolWarningType.UNKNOWN_CUSTOM_PAYLOAD);
         return model;
@@ -44,13 +45,13 @@ public final class AntiCheatDetector {
     }
 
     public static LiquidBounceTestModel detectLiquidBounce(String address) {
-        String host = address.toLowerCase();
+        String host = address.toLowerCase(Locale.ROOT);
         return matchesDomain(host, "ccbluex.net") || matchesDomain(host, "loyisa.cn")
                 ? new LiquidBounceTestModel(ServerType.LOYISA) : null;
     }
 
     public static AntiCheatModel detectMineplex(String address, int port, ServerData data) {
-        String host = address.toLowerCase();
+        String host = address.toLowerCase(Locale.ROOT);
         if (matchesDomain(host, "liquidproxy.net")) {
             if (data.serverMOTD != null && ChatColor.getTextWithoutFormattingCodes(data.serverMOTD).trim().equals("[ Mineplex Games ]"))
                 return new VulcanGrimModel(ServerType.ROXBOT);
@@ -60,7 +61,7 @@ public final class AntiCheatDetector {
     }
 
     public static AntiCheatModel detectRoxbot(String address, int port, ServerData data) {
-        String host = address.toLowerCase();
+        String host = address.toLowerCase(Locale.ROOT);
         if (matchesDomain(host, "liquidproxy.net")) {
             if (data.serverMOTD != null && ChatColor.getTextWithoutFormattingCodes(data.serverMOTD).trim().equals(">>ROXBOT.COM | Deathmatch Kit PVP >>discord.roxbot.com"))
                 return new VulcanGrimModel(ServerType.ROXBOT);
@@ -70,7 +71,7 @@ public final class AntiCheatDetector {
     }
 
     public static VoxylModel detectVoxyl(String address, int port, ServerData data) {
-        String host = address.toLowerCase();
+        String host = address.toLowerCase(Locale.ROOT);
         if (matchesDomain(host, "liquidproxy.net")) {
             if (data.serverMOTD != null && ChatColor.getTextWithoutFormattingCodes(data.serverMOTD).trim().contains("Bedwars Practice [1.8-"))
                 return new VoxylModel(ServerType.BEDWARS_PRACTICE);
@@ -81,7 +82,7 @@ public final class AntiCheatDetector {
     }
 
     public static AntiGamingChairModel detectMinemen(String address, int port, ServerData data) {
-        String host = address.toLowerCase();
+        String host = address.toLowerCase(Locale.ROOT);
         if (matchesDomain(host, "liquidproxy.net")) {
             return data.serverMOTD != null && data.serverMOTD.trim().startsWith("§d§lMinemen Club")
                     ? new AntiGamingChairModel(ServerType.MINEMEN_CLUB) : null;
@@ -91,7 +92,7 @@ public final class AntiCheatDetector {
     }
 
     public static GrimModel detectBlocksMC(String address, int port, ServerData data) {
-        String host = address.toLowerCase();
+        String host = address.toLowerCase(Locale.ROOT);
         if (matchesDomain(host, "liquidproxy.net")) {
             return data.serverMOTD != null && ChatColor.getTextWithoutFormattingCodes(data.serverMOTD).contains("✴ BlocksMC ✴")
                     ? new GrimModel(ServerType.BLOCKSMC) : null;
@@ -100,11 +101,11 @@ public final class AntiCheatDetector {
     }
 
     public static CiyunaModel detectRewound(String address) {
-        return matchesDomain(address.toLowerCase(), "rewound.cc") ? new CiyunaModel(ServerType.REWOUND) : null;
+        return matchesDomain(address.toLowerCase(Locale.ROOT), "rewound.cc") ? new CiyunaModel(ServerType.REWOUND) : null;
     }
 
     public static WatchdogModel detectHypixel(String address, int port, ServerData data) {
-        String host = address.toLowerCase();
+        String host = address.toLowerCase(Locale.ROOT);
         if (matchesDomain(address, "liquidproxy.net")) {
             return data.gameVersion.matches("Requires MC 1\\.8 / 1\\.\\d{2}") ? new WatchdogModel(ServerType.HYPIXEL, false) : null;
         }

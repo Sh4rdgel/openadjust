@@ -22,12 +22,12 @@ public final class CommandCompleter {
     public static final BiConsumer<Set<String>, String> CONFIGURATIONS = (matches, prefix) -> {
         for (ConfigurationManager configuration : Adjust.INSTANCE.screenStack.configurations.configurations) {
             String name = configuration.name;
-            if (name != null && name.toLowerCase().startsWith(prefix)) matches.add(name);
+            if (name != null && name.toLowerCase(Locale.ROOT).startsWith(prefix)) matches.add(name);
         }
     };
     public static final BiConsumer<Set<String>, String> USERS = (matches, prefix) -> {
         for (ClientUser user : ((UserManager) Adjust.INSTANCE.field40).view) {
-            if (user.name != null && user.name.toLowerCase().startsWith(prefix)) matches.add(user.name);
+            if (user.name != null && user.name.toLowerCase(Locale.ROOT).startsWith(prefix)) matches.add(user.name);
         }
     };
     public static final IntFunction<String[]> STRING_ARRAY = length -> new String[length];
@@ -39,11 +39,11 @@ public final class CommandCompleter {
     public static void completeParty(com.adjustclient.service.party.ui.PartyPanel panel, String input, Set<String> matches, String prefix) {
         for (QuickMessage message : QuickMessage.MESSAGES) {
             String token = "{" + message.name + "}";
-            if (token.toLowerCase().startsWith(prefix)) matches.add(token.toLowerCase());
+            if (token.toLowerCase(Locale.ROOT).startsWith(prefix)) matches.add(token.toLowerCase(Locale.ROOT));
         }
         for (ContextMenuKey member : panel.members) {
             String name = member.user.name;
-            if (name.toLowerCase().startsWith(prefix)) matches.add(name);
+            if (name.toLowerCase(Locale.ROOT).startsWith(prefix)) matches.add(name);
         }
         Collections.addAll(matches, PlayerNameCompleter.complete(input, true));
     }
@@ -55,12 +55,12 @@ public final class CommandCompleter {
     public static void completeBinds(Set<String> matches, String prefix) {
         for (Bind bind : BindCommand.collectVisibleBinds()) {
             String name = bind.name.replaceAll(" ", "");
-            if (name.toLowerCase().startsWith(prefix)) matches.add(name);
+            if (name.toLowerCase(Locale.ROOT).startsWith(prefix)) matches.add(name);
         }
     }
 
     public static String[] complete(String input, BiConsumer<Set<String>, String> provider) {
-        String prefix = input.toLowerCase();
+        String prefix = input.toLowerCase(Locale.ROOT);
         Set<String> matches = new LinkedHashSet<>();
         provider.accept(matches, prefix);
         return matches.toArray(new String[0]);
@@ -69,7 +69,7 @@ public final class CommandCompleter {
     public static void completeModules(Set<String> matches, String prefix) {
         for (Module module : Adjust.INSTANCE.moduleManager.view) {
             String name = module.getName().replaceAll(" ", "");
-            if (name.toLowerCase().startsWith(prefix)) {
+            if (name.toLowerCase(Locale.ROOT).startsWith(prefix)) {
                 matches.add("" + (module.isEnabled() ? ChatColor.GREEN : ChatColor.RED) + name + ChatColor.RESET);
             }
         }
@@ -77,7 +77,7 @@ public final class CommandCompleter {
 
     public static void addMatching(String[] values, Set<String> matches, String prefix) {
         for (String value : values) {
-            if (value.toLowerCase().startsWith(prefix)) matches.add(value);
+            if (value.toLowerCase(Locale.ROOT).startsWith(prefix)) matches.add(value);
         }
     }
 }

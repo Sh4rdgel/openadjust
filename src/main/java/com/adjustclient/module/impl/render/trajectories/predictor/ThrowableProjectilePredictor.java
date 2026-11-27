@@ -59,19 +59,25 @@ public class ThrowableProjectilePredictor implements ProjectilePredictor, Minecr
                 if (!translated) RenderUtil.h();
                 break;
             case ENTITY:
-                if (translated) { GL11.glPopMatrix(); GL11.glPushMatrix(); }
-                else {
-                    var manager = mc.getRenderManager();
-                    GL11.glTranslated(-manager.viewerPosX, -manager.viewerPosY, -manager.viewerPosZ);
+                if (translated) {
+                    GL11.glPopMatrix();
+                    GL11.glPushMatrix();
+                } else {
+                    GL11.glPushMatrix();
                 }
+                var manager = mc.getRenderManager();
+                GL11.glTranslated(-manager.viewerPosX, -manager.viewerPosY, -manager.viewerPosZ);
                 if (!TrajectoriesModule.INSTANCE.settings.entityHitBox.enabled.isEnabled()) {
                     RenderUtil.i();
-                    TrajectoriesModule.INSTANCE.drawEntityHit(hit.entityHit, hit.hitVec, settings, override, alpha, partialTicks);
+                    TrajectoriesModule.INSTANCE.drawEntityHit(hit.entityHit, hit.hitVec, hit.sideHit, settings, override, alpha, partialTicks);
                     RenderUtil.h();
                 } else {
                     RenderUtil.begin3d();
-                    TrajectoriesModule.INSTANCE.drawEntityHit(hit.entityHit, hit.hitVec, settings, override, alpha, partialTicks);
+                    TrajectoriesModule.INSTANCE.drawEntityHit(hit.entityHit, hit.hitVec, hit.sideHit, settings, override, alpha, partialTicks);
                     RenderUtil.end3d();
+                }
+                if (!translated) {
+                    GL11.glPopMatrix();
                 }
                 break;
             default: break;

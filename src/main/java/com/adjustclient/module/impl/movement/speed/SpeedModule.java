@@ -68,7 +68,7 @@ public final class SpeedModule extends Module {
         mode.getValue();
     }
 
-    @EventHandler
+    @EventHandler(priority = 1)
     public void onMoveFlying(MoveFlyingEvent event) {
         if (!isEnabled()) return;
         Entity entity = state.entity;
@@ -89,7 +89,7 @@ public final class SpeedModule extends Module {
         if (!isEnabled()) return;
         if (event.jump && mc.cameraOverride == null && !mc.thePlayer.capabilities.isFlying
                 && (!mc.thePlayer.capabilities.allowFlying || mc.thePlayer.onGround)
-                && !MovementUtil.isInLiquid()) event.jump = false;
+                && !MovementUtil.isInLiquid() && MovementUtil.isMoving()) event.jump = false;
         if (state != null && mode.getValue() instanceof NcpSpeedMode && state.entity.ridingEntity == null)
             event.sneak = false;
     }

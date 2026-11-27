@@ -249,7 +249,7 @@ public final class RewoundFlightMode extends FlightMode {
     }
 
     private static double calculateFriction(double lastDistance, double baseSpeed) {
-        return Math.max(
+        return Math.min(
                 Math.max(lastDistance - lastDistance / 160.0D, lastDistance - (lastDistance - baseSpeed) / 33.3D),
                 lastDistance - (lastDistance - baseSpeed) * 0.02D
         );

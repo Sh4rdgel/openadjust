@@ -18,6 +18,7 @@ import com.adjustclient.util.MinecraftInstance;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.Locale;
 import java.util.function.Consumer;
 import net.minecraft.client.gui.GuiChat;
 import net.minecraft.event.ClickEvent;
@@ -151,7 +152,7 @@ public final class CommandManager extends Manager<CommandBase> implements Listen
 
     public List<CommandBase> findCommands(String text, boolean exact) {
         if (text.isEmpty()) return Collections.emptyList();
-        String lower = text.toLowerCase();
+        String lower = text.toLowerCase(Locale.ROOT);
         List<CommandBase> found = null;
         for (CommandBase command : view) {
             if ((!exact && command.hidden) || command.aliases == null) continue;

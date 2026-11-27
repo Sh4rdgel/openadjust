@@ -1,6 +1,7 @@
 package com.adjustclient.game.rewound;
 
 import com.adjustclient.game.server.ServerGame;
+import java.util.Locale;
 import net.minecraft.util.StringUtils;
 
 public enum RewoundGame implements ServerGame<RewoundGameState, RewoundGame> {
@@ -33,7 +34,7 @@ public enum RewoundGame implements ServerGame<RewoundGameState, RewoundGame> {
         if (name == null) return UNKNOWN_GAME;
         if ("BLITZ".equalsIgnoreCase(name)) return SURVIVAL_GAMES;
         try {
-            return valueOf(StringUtils.stripControlCodes(name).replaceAll(" ", "_").toUpperCase());
+            return valueOf(StringUtils.stripControlCodes(name).replaceAll(" ", "_").toUpperCase(Locale.ROOT));
         } catch (IllegalArgumentException ignored) {
             return UNKNOWN_GAME;
         }

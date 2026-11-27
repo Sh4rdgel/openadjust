@@ -4,6 +4,7 @@ import com.adjustclient.Adjust;
 import com.adjustclient.setting.*;
 import com.adjustclient.util.anticheat.entity.TrackedEntity;
 import java.awt.Color;
+import java.util.Locale;
 
 public class EspTargetSettings {
     public final ExpandSetting target;
@@ -33,7 +34,7 @@ public class EspTargetSettings {
         nametagColor = new ColorSetting(nametags, "Color", new Color(233, 235, 234), false, false, ColorSetting.Mode.PLAIN, null);
         nametagScale = new NumberSetting(nametags, "Scale", 1.0F, 1.0F, 4.0F, 0.05F);
         distance = new BooleanSetting(nametags, "Distance", false);
-        String id = "esp.nametags." + name.toLowerCase().replace(' ', '_'); // StringUTF16/Latin1.replace(' ', '_')
+        String id = "esp.nametags." + name.toLowerCase(Locale.ROOT).replace(' ', '_');
         nametagBind = new KeybindSetting(nametags, "Bind", Adjust.INSTANCE.bindManager.register(id, null, name + " Nametags"));
         background = new BooleanSetting(information, "Background", true);
     }

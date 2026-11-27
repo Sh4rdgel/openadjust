@@ -167,7 +167,7 @@ public final class BindCommand extends CommandBase {
                 BindKey key = parseKey(args[1]);
                 if (key != null) { clear(key); return true; }
             }
-            sendMessage(createMessage().format("You must confirm clearing all binds with {}.", args[0].toLowerCase() + " yes"));
+            sendMessage(createMessage().format("You must confirm clearing all binds with {}.", args[0].toLowerCase(Locale.ROOT) + " yes"));
             return true;
         }
         if (args[0].equalsIgnoreCase("load") || args[0].equalsIgnoreCase("config")) {
@@ -193,7 +193,7 @@ public final class BindCommand extends CommandBase {
     }
 
     public BindKey parseKey(String name) {
-        String upper = name.toUpperCase();
+        String upper = name.toUpperCase(Locale.ROOT);
         int key = Keyboard.getKeyIndex(upper);
         if (key != 0) return new KeyboardKey(key);
         int mouse = MouseKey.parse(upper);

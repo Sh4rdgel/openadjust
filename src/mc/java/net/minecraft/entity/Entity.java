@@ -1084,16 +1084,42 @@ public abstract class Entity implements ICommandSender
     {
         if (this.isUser())
         {
-            com.adjustclient.event.MoveFlyingEvent event = new com.adjustclient.event.MoveFlyingEvent(true, friction, this.rotationYaw);
+            float yaw = this.rotationYaw;
+
+            if (com.adjustclient.rotation.handler.RotationHandler.INSTANCE.active
+                    && (com.adjustclient.module.impl.movement.MovementFixModule.INSTANCE == null
+                            || !com.adjustclient.module.impl.movement.MovementFixModule.INSTANCE.isEnabled())
+                    && !com.adjustclient.rotation.handler.RenderRotationTracker.INSTANCE.disabled
+                    && com.adjustclient.rotation.handler.RenderRotationTracker.INSTANCE.rotation != null)
+            {
+                yaw = com.adjustclient.rotation.handler.RenderRotationTracker.INSTANCE.rotation.x;
+            }
+
+            if (com.adjustclient.module.impl.combat.targetstrafe.TargetStrafeModule.INSTANCE != null
+                    && com.adjustclient.module.impl.combat.targetstrafe.TargetStrafeModule.INSTANCE.isEnabled()
+                    && com.adjustclient.module.impl.combat.targetstrafe.TargetStrafeModule.INSTANCE.strafeState != null)
+            {
+                yaw = com.adjustclient.module.impl.combat.targetstrafe.TargetStrafeModule.INSTANCE.strafeState.movementYaw;
+            }
+
+            com.adjustclient.event.MoveFlyingEvent event = new com.adjustclient.event.MoveFlyingEvent(true, friction, yaw);
             com.adjustclient.event.EventBus.post(event);
 
             if (event.isCancelled())
             {
+                if (com.adjustclient.module.impl.movement.scaffold.RewoundScaffoldMode.INSTANCE != null
+                        && com.adjustclient.module.impl.movement.scaffold.RewoundScaffoldMode.INSTANCE.module != null
+                        && com.adjustclient.module.impl.movement.scaffold.RewoundScaffoldMode.INSTANCE.isActive()
+                        && com.adjustclient.module.impl.movement.scaffold.RewoundScaffoldMode.INSTANCE.towering
+                        && !com.adjustclient.module.impl.movement.scaffold.RewoundScaffoldMode.INSTANCE.shouldTower())
+                {
+                    com.adjustclient.module.impl.movement.scaffold.RewoundScaffoldMode.INSTANCE.towering = false;
+                }
                 return;
             }
 
             friction = event.friction;
-            float yaw = event.rotationYaw;
+            yaw = event.rotationYaw;
 
             if (event.specialInputScaling)
             {
@@ -1122,6 +1148,15 @@ public abstract class Entity implements ICommandSender
             }
 
             com.adjustclient.event.EventBus.post(new com.adjustclient.event.MoveFlyingEvent(false, friction, yaw));
+
+            if (com.adjustclient.module.impl.movement.scaffold.RewoundScaffoldMode.INSTANCE != null
+                    && com.adjustclient.module.impl.movement.scaffold.RewoundScaffoldMode.INSTANCE.module != null
+                    && com.adjustclient.module.impl.movement.scaffold.RewoundScaffoldMode.INSTANCE.isActive()
+                    && com.adjustclient.module.impl.movement.scaffold.RewoundScaffoldMode.INSTANCE.towering
+                    && !com.adjustclient.module.impl.movement.scaffold.RewoundScaffoldMode.INSTANCE.shouldTower())
+            {
+                com.adjustclient.module.impl.movement.scaffold.RewoundScaffoldMode.INSTANCE.towering = false;
+            }
             return;
         }
 

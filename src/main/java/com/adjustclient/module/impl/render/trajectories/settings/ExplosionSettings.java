@@ -9,9 +9,9 @@ public final class ExplosionSettings {
         ExpandSetting group = new ExpandSetting(parent, "Entity Hit Box");
         enabled = new BooleanSetting(group, "Enabled", false);
         BooleanSupplier hidden = () -> !enabled.isEnabled();
-        group.enabledPredicate = hidden;
-        expand = new NumberSetting(group, "Expand", 0.1F, 0.0F, 0.2F, 0.05F);
-        outline = new BooleanSetting(group, "Outline", true);
+        group.enabledPredicate = enabled;
+        expand = new NumberSetting(group, "Expand", 0.1F, 0.0F, 0.2F, 0.05F, hidden);
+        outline = new BooleanSetting(group, "Outline", true, hidden);
     }
     public float getExpand() { return expand.getValue().floatValue(); }
 }

@@ -11,7 +11,6 @@ import com.adjustclient.event.MotionEvent;
 import com.adjustclient.event.UserInputVerificationEvent;
 import com.adjustclient.game.packet.PacketHold;
 import com.adjustclient.game.player.InventoryStateTracker;
-import com.adjustclient.module.impl.movement.inventorymove.InventoryMoveModule;
 import com.adjustclient.module.impl.player.breaker.BreakerModule;
 import com.adjustclient.util.WorldUtil;
 import net.minecraft.network.play.client.C02PacketUseEntity;
@@ -40,7 +39,7 @@ public final class RewoundNoSlowMode extends NoSlowMode {
         if (module.getItemType(false) != NoSlowItemType.SWORD) return;
         if (!Adjust.mouseClickHelper.right.isClicked(false)) return;
         if (!BreakerModule.INSTANCE.isBreakingOnRewound() && !WorldUtil.canInteract()) {
-            if (!mc.gameSettings.keyBindAttack.isKeyDown()) {
+            if (!mc.gameSettings.keyBindUseItem.isKeyDown()) {
                 Adjust.mouseClickHelper.right.disabled = true;
             }
             return;

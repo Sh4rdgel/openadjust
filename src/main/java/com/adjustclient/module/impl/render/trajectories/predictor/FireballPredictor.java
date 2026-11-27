@@ -75,8 +75,9 @@ public final class FireballPredictor implements ProjectilePredictor, MinecraftIn
             boolean boxes = TrajectoriesModule.INSTANCE.settings.entityHitBox.enabled.isEnabled();
             if (boxes) RenderUtil.begin3d(); else RenderUtil.i();
             for (Entity entity : entities) {
-                Vec3 hitPosition = hit.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY && hit.entityHit == entity ? hit.hitVec : null;
-                TrajectoriesModule.INSTANCE.drawEntityHit(entity, hitPosition, settings, override,
+                boolean directHit = hit.typeOfHit == MovingObjectPosition.MovingObjectType.ENTITY && hit.entityHit == entity;
+                Vec3 hitPosition = directHit ? hit.hitVec : null;
+                TrajectoriesModule.INSTANCE.drawEntityHit(entity, hitPosition, directHit ? hit.sideHit : null, settings, override,
                         settings.explosionEnabled.isEnabled() ? null : alpha, partialTicks);
             }
             if (boxes) RenderUtil.end3d(); else RenderUtil.h();

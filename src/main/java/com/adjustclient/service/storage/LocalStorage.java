@@ -10,6 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import java.util.Locale;
 import java.util.function.Consumer;
 import javax.crypto.Cipher;
 import javax.crypto.spec.IvParameterSpec;
@@ -157,7 +158,7 @@ public final class LocalStorage {
 
     public static String resolveStoragePath() {
         String home = System.getProperty("user.home");
-        String os = System.getProperty("os.name").toLowerCase();
+        String os = System.getProperty("os.name").toLowerCase(Locale.ROOT);
         if (os.contains("win")) return home + "\\AppData\\Roaming\\.adjustclient";
         if (os.contains("mac")) return home + "/Library/Application Support/.adjustclient";
         if (os.contains("nix") || os.contains("nux")) return home + "/.adjustclient";

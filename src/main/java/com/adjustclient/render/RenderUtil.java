@@ -257,11 +257,9 @@ public final class RenderUtil {
     public static void setupOverlayRendering(float partialTicks) {
         Minecraft mc = Minecraft.getMinecraft();
         if (mc.gameSettings.thirdPersonView == 0 && !ThirdPersonModule.INSTANCE.freeLooking && mc.gameSettings.viewBobbing) {
-            GL11.glMatrixMode(GL11.GL_MODELVIEW);
-            GL11.glLoadIdentity();
-            GlStateManager.disableRescaleNormal();
-            GlStateManager.enableBlend();
-            mc.entityRenderer.setupViewBobbing(partialTicks);
+            GlStateManager.matrixMode(GL11.GL_MODELVIEW);
+            GlStateManager.loadIdentity();
+            mc.entityRenderer.orientCamera(partialTicks);
         }
     }
 

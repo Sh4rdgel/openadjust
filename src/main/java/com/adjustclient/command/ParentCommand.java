@@ -3,6 +3,7 @@ package com.adjustclient.command;
 import com.adjustclient.util.CommandCompleter;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Locale;
 
 public abstract class ParentCommand extends CommandExecutor {
     protected final ArrayList<SubCommand> subCommands = new ArrayList<>();
@@ -13,7 +14,7 @@ public abstract class ParentCommand extends CommandExecutor {
         if (!input.contains(" ")) {
             return CommandCompleter.complete(input, (matches, prefix) -> {
                 for (SubCommand command : subCommands) {
-                    if (!command.hidden && command.name.toLowerCase().startsWith(prefix)) matches.add(command.name);
+                    if (!command.hidden && command.name.toLowerCase(Locale.ROOT).startsWith(prefix)) matches.add(command.name);
                 }
             });
         }

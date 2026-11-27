@@ -8,7 +8,7 @@ import com.adjustclient.event.MotionEvent;
 import com.adjustclient.event.WorldResetEvent;
 import com.adjustclient.module.impl.combat.criticals.CriticalsMode;
 import com.adjustclient.module.impl.combat.criticals.CriticalsModule;
-import com.adjustclient.module.impl.movement.flight.FlightModule;
+import com.adjustclient.module.impl.movement.speed.SpeedModule;
 import com.adjustclient.module.impl.player.breaker.BreakerModule;
 import com.adjustclient.util.DamageUtil;
 
@@ -50,7 +50,7 @@ public final class RewoundCriticalsMode extends CriticalsMode {
     @EventHandler(priority = -10)
     public void onMotion(MotionEvent event) {
         if (!isEnabled() || !event.pre || !Features.CRITICALS_REWOUND.isAllowed()) return;
-        if (FlightModule.INSTANCE.isEnabled()) return;
+        if (SpeedModule.INSTANCE != null && SpeedModule.INSTANCE.isEnabled()) return;
         double serverY = mc.thePlayer.lastReportedPosY;
         if (mc.thePlayer.lastReportedOnGround || mc.thePlayer.inWater || mc.thePlayer.isOnLadder() || mc.thePlayer.isInWeb) {
             serverFallDistance = 0.0D;

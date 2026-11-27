@@ -40,16 +40,12 @@ public final class TrajectoriesModule extends Module implements MinecraftInstanc
     public static TrajectoriesModule INSTANCE;
     public final ProjectileSnapshot settings;
     public Map<Integer, TrajectoryRenderer> renderers;
-    public final ThrowableProjectilePredictor throwablePredictor;
-    public final ThrowableProjectilePredictor potionPredictor;
 
     public TrajectoriesModule() {
         super("Trajectories", Category.RENDER);
         INSTANCE = this;
         settings = new ProjectileSnapshot(this);
         renderers = new HashMap<>();
-        throwablePredictor = new ThrowableProjectilePredictor(new ProjectileSimulation());
-        potionPredictor = new ThrowableProjectilePredictor(new PotionSimulation());
     }
 
     static {
@@ -184,8 +180,10 @@ public final class TrajectoriesModule extends Module implements MinecraftInstanc
         }
         if (renderer.projectile) renderer.alpha();
         if (entity instanceof EntityPlayer player) {
-            float yaw = entity.prevRotationYaw + MathHelper.wrapAngleTo180_float(entity.rotationYaw - entity.prevRotationYaw) * partialTicks;
-            float pitch = entity.prevRotationPitch + (entity.rotationPitch - entity.prevRotationPitch) * partialTicks;
+            float yaw = entity.isUser() ? entity.rotationYaw
+                    : entity.prevRotationYaw + MathHelper.wrapAngleTo180_float(entity.rotationYaw - entity.prevRotationYaw) * partialTicks;
+            float pitch = entity.isUser() ? entity.rotationPitch
+                    : entity.prevRotationPitch + (entity.rotationPitch - entity.prevRotationPitch) * partialTicks;
             if (renderer.predictor == SHARED_ARROW && player.isUsingItem() && player.getItemInUseDuration() < 21
                     || entity.posX != entity.lastTickPosX || entity.posY != entity.lastTickPosY
                     || entity.posZ != entity.lastTickPosZ || renderer.hasMoved() || renderer.rotation == null
@@ -275,7 +273,7 @@ public final class TrajectoriesModule extends Module implements MinecraftInstanc
         return renderer;
     }
 
-    public void drawEntityHit(Entity entity, Vec3 hit, TrajectoryOwnerSettings owner, Integer colorOverride, Integer alpha, float partialTicks) {
+    public void drawEntityHit(Entity entity, Vec3 hit, EnumFacing side, TrajectoryOwnerSettings owner, Integer colorOverride, Integer alpha, float partialTicks) {
         if (entity == mc.thePlayer && mc.gameSettings.thirdPersonView == 0) return;
         int argb = colorOverride == null ? owner.hitColor.getColor().getRGB() : colorOverride;
         if (settings.entityHitBox.enabled.isEnabled() && !settings.entityHitBox.enabled.isHidden()) {
@@ -303,7 +301,7 @@ public final class TrajectoriesModule extends Module implements MinecraftInstanc
             }
             GL11.glBegin(GL11.GL_LINES);
             RenderUtil.glColor(argb);
-            for (Vec3 vertex : getHitBoxVertices(entity.getEntityBoundingBox(), hit, null))
+            for (Vec3 vertex : getHitBoxVertices(entity.getEntityBoundingBox(), hit, side))
                 GL11.glVertex3d(vertex.xCoord, vertex.yCoord, vertex.zCoord);
             GL11.glEnd();
         }
@@ -312,14 +310,6 @@ public final class TrajectoriesModule extends Module implements MinecraftInstanc
     @Override public void onEnable() { renderers.clear(); }
     @Override public void onDisable() { renderers.clear(); }
 
-    private ProjectilePredictor predictor(ProjectileType type) {
-        switch (type) {
-            case FIREBALL: return new FireballPredictor();
-            case ARROW: return new HeldProjectilePredictor();
-            case SPLASH_POTION: return potionPredictor;
-            default: return throwablePredictor;
-        }
-    }
     private boolean heldEnabled(TrajectoryOwnerSettings owner, ProjectileType type) {
         if (!(owner instanceof PlayerTrajectorySettings)) return true;
         PlayerTrajectorySettings player = (PlayerTrajectorySettings) owner;

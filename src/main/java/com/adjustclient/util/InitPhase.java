@@ -3,6 +3,7 @@ package com.adjustclient.util;
 import com.adjustclient.Adjust;
 import com.adjustclient.logging.Logger;
 import com.adjustclient.logging.LogLevel;
+import java.util.Locale;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.settings.GameSettings;
 import net.minecraft.init.Bootstrap;
@@ -10,7 +11,10 @@ import com.adjustclient.changelog.Changelog;
 
 public enum InitPhase {
     BOOTSTRAP(
-            () -> Bootstrap.register()),
+            () -> {
+                Locale.setDefault(Locale.US);
+                Bootstrap.register();
+            }),
     GAME_SETTINGS(
             () -> {
                 Minecraft minecraft = Minecraft.getMinecraft();
@@ -25,6 +29,7 @@ public enum InitPhase {
     InitPhase(Runnable action) { this.action = action; }
 
     public static void initializeAdjust() {
+        Locale.setDefault(Locale.US);
         long start = System.currentTimeMillis();
         Adjust.INSTANCE = new Adjust();
         long elapsed = System.currentTimeMillis() - start;

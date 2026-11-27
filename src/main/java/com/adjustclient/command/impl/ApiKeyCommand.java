@@ -4,6 +4,7 @@ import com.adjustclient.command.CommandExecutor;
 import com.adjustclient.service.config.user.ApiKeyProperty;
 import com.adjustclient.service.config.user.UserConfiguration;
 import java.util.LinkedHashMap;
+import java.util.Locale;
 import java.util.UUID;
 import net.minecraft.util.ChatColor;
 
@@ -14,7 +15,7 @@ public final class ApiKeyCommand extends CommandExecutor {
 
     static {
         TYPES = new LinkedHashMap<>();
-        for (ApiKeyProperty property : UserConfiguration.API_KEYS) TYPES.put(property.name.toLowerCase().replace("-", ""), property);
+        for (ApiKeyProperty property : UserConfiguration.API_KEYS) TYPES.put(property.name.toLowerCase(Locale.ROOT).replace("-", ""), property);
     }
 
     public ApiKeyCommand(String name) {
@@ -34,7 +35,7 @@ public final class ApiKeyCommand extends CommandExecutor {
         // "Too many arguments." / "Too little arguments." are emitted by the framework.
         if (args.length >= 3) { sendTooManyArguments(getUsage()); return; }
         if (args.length != 2) { sendTooLittleArguments(getUsage()); return; }
-        ApiKeyProperty property = TYPES.get(args[0].toLowerCase());
+        ApiKeyProperty property = TYPES.get(args[0].toLowerCase(Locale.ROOT));
         if (property == null) { sendUnknownArgument(args[0], getUsage()); return; }
         try {
             property.setKey(UUID.fromString(args[1]));

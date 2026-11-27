@@ -3,12 +3,10 @@ package com.adjustclient.rotation.handler;
 import com.adjustclient.event.EventHandler;
 import com.adjustclient.event.Listener;
 import com.adjustclient.event.MouseDeltaEvent;
-import com.adjustclient.event.MoveFlyingEvent;
 import com.adjustclient.event.WorldResetEvent;
 import com.adjustclient.util.MinecraftInstance;
 import com.adjustclient.util.Vec2f;
 import net.minecraft.util.MathHelper;
-import com.adjustclient.module.impl.movement.MovementFixModule;
 import com.adjustclient.module.impl.render.ThirdPersonModule;
 
 public final class RenderRotationTracker implements Listener, MinecraftInstance {
@@ -34,13 +32,6 @@ public final class RenderRotationTracker implements Listener, MinecraftInstance 
         int invert = mc.gameSettings.invertMouse ? -1 : 1;
         rotation = new Vec2f(rotation.x + dx * 0.15F,
                 MathHelper.clamp_float(rotation.y - invert * dy * 0.15F, -90.0F, 90.0F));
-    }
-
-    @EventHandler public void onStrafe(MoveFlyingEvent event) {
-        if (event.pre && RotationHandler.INSTANCE.active
-                && !MovementFixModule.INSTANCE.isEnabled() && !disabled && rotation != null) {
-            event.rotationYaw = rotation.x;
-        }
     }
 
     public void unwrapPlayerYaw(Vec2f angles) {

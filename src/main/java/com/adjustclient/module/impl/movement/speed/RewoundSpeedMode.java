@@ -122,7 +122,7 @@ public final class RewoundSpeedMode extends SpeedMode<RewoundSpeedState> {
             state.started = false;
             return;
         }
-        if (!(entity instanceof SimulationPlayer)) {
+        if (!(entity instanceof SimulationPlayer) && timer.getFloat() != 1.0F) {
             mc.timer.setTimerSpeed(timer.getFloat());
         }
         updateHop(state);
@@ -130,7 +130,7 @@ public final class RewoundSpeedMode extends SpeedMode<RewoundSpeedState> {
     }
 
     private static double calculateFriction(double lastDistance, double baseSpeed) {
-        return Math.max(
+        return Math.min(
                 Math.max(lastDistance - lastDistance / 160.0D, lastDistance - (lastDistance - baseSpeed) / 33.3D),
                 lastDistance - (lastDistance - baseSpeed) * 0.02D
         );
@@ -140,7 +140,7 @@ public final class RewoundSpeedMode extends SpeedMode<RewoundSpeedState> {
         EntityPlayer entity = (EntityPlayer) state.entity;
         double base = 0.2873D;
         double initial = 0.377855D;
-        if (mc.thePlayer != null && entity.isPotionActive(Potion.moveSpeed)) {
+        if (mc.thePlayer != null && mc.thePlayer.isPotionActive(Potion.moveSpeed)) {
             int amplifier = mc.thePlayer.getActivePotionEffect(Potion.moveSpeed).getAmplifier();
             base = ((amplifier + 1) * 0.2D + 1.0D) * 0.2873D;
             initial = base * 1.35D - 0.01D;
@@ -201,7 +201,7 @@ public final class RewoundSpeedMode extends SpeedMode<RewoundSpeedState> {
         }
         if (isLowHopActive() && state.started && !shouldFullJump(entity)) {
             if (entity.offGroundTicks == 1) {
-                entity.motionY = (double) -0.0784F;
+                entity.motionY = -0.0784D;
                 state.started = false;
             }
         } else if (entity.offGroundTicks == 4) {

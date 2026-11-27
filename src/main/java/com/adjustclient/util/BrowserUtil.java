@@ -2,11 +2,12 @@ package com.adjustclient.util;
 
 import com.adjustclient.logging.Logger;
 import com.adjustclient.logging.LogLevel;
+import java.util.Locale;
 
 public final class BrowserUtil {
     public static boolean openUrl(String url) {
         try {
-            String os = System.getProperty("os.name").toLowerCase();
+            String os = System.getProperty("os.name").toLowerCase(Locale.ROOT);
             ProcessBuilder builder;
             if (os.contains("win")) builder = new ProcessBuilder("cmd", "/c", "start", "\"\"", "\"" + url + "\"");
             else if (os.contains("mac")) builder = new ProcessBuilder("open", url);

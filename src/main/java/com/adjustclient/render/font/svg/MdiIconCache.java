@@ -15,6 +15,7 @@ import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
 import java.util.Collections;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.CompletableFuture;
@@ -41,7 +42,7 @@ public final class MdiIconCache {
      * is not available yet. A cache miss that is not yet on disk starts an asynchronous download.
      */
     public SvgImage getIcon(String name) {
-        String key = name.toLowerCase();
+        String key = name.toLowerCase(Locale.ROOT);
         if (key.startsWith("mdi-")) {
             key = key.substring(4);
         }

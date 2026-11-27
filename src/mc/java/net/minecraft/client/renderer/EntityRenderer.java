@@ -736,7 +736,7 @@ public class EntityRenderer implements IResourceManagerReloadListener
         }
     }
 
-    private void orientCamera(float partialTicks)
+    public void orientCamera(float partialTicks)
     {
         Entity entity = this.mc.cameraOverride != null ? this.mc.cameraOverride : this.mc.getRenderViewEntity();
         float f = entity.getEyeHeight();
@@ -2027,6 +2027,8 @@ public class EntityRenderer implements IResourceManagerReloadListener
             }
 
             EventBus.post(new Render3DEvent(partialTicks));
+            GlStateManager.resetColor();
+            GlStateManager.color(1.0F, 1.0F, 1.0F, 1.0F);
         }
 
         this.mc.mcProfiler.endStartSection("hand");
